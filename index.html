@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b5d">
+  <meta name="description" content="HemaLab hematology learning and laboratory companion">
+  <title>HemaLab | Hematology Companion</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-icon">H+</span><div><strong>HemaLab</strong><small>Hematology learning & lab companion</small></div></div>
+  <button id="installBtn" class="outline hidden">Install app</button>
+</header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">WELCOME TO YOUR HEMATOLOGY WORKSPACE</p>
+    <h1>Learn blood.<br><span>Understand results.</span></h1>
+    <p class="hero-copy">A mobile-friendly companion for hematology students and laboratory learners.</p>
+  </section>
+  <nav class="tabs" aria-label="Main navigation">
+    <button class="tab active" data-page="home">Home</button>
+    <button class="tab" data-page="cbc">CBC tool</button>
+    <button class="tab" data-page="learn">Learn</button>
+    <button class="tab" data-page="smear">Smear guide</button>
+    <button class="tab" data-page="quiz">Quiz</button>
+  </nav>
+
+  <section id="home" class="page active">
+    <div class="section-heading"><div><p class="eyebrow">YOUR DASHBOARD</p><h2>Explore HemaLab</h2></div></div>
+    <div class="tiles">
+      <button class="tile" data-go="cbc"><span class="tile-icon">🧪</span><b>CBC calculator</b><small>Calculate indices and review flags</small></button>
+      <button class="tile" data-go="learn"><span class="tile-icon">📚</span><b>Study notes</b><small>Core hematology concepts</small></button>
+      <button class="tile" data-go="smear"><span class="tile-icon">🔬</span><b>Peripheral smear</b><small>Cell morphology quick guide</small></button>
+      <button class="tile" data-go="quiz"><span class="tile-icon">✍️</span><b>Practice quiz</b><small>Test your knowledge</small></button>
+    </div>
+    <div class="notice"><b>Important</b><p>This project is an educational prototype. It is not a validated medical device and must not be used alone to diagnose, treat, or release patient results. Always follow your laboratory's validated methods, reference intervals, SOPs and qualified supervision.</p></div>
+  </section>
+
+  <section id="cbc" class="page">
+    <p class="eyebrow">LABORATORY LEARNING TOOL</p><h2>CBC calculator</h2>
+    <p class="muted">Enter values in the units shown. Derived indices are mathematical estimates; compare with analyzer output and your laboratory's validated ranges.</p>
+    <div class="form-grid">
+      <label>Reference profile<select id="sex"><option value="female">Adult female</option><option value="male">Adult male</option></select></label>
+      <label>Hemoglobin (g/dL)<input id="hb" type="number" step="0.1" placeholder="e.g. 12.5"></label>
+      <label>RBC count (million/µL)<input id="rbc" type="number" step="0.01" placeholder="e.g. 4.5"></label>
+      <label>Hematocrit / PCV (%)<input id="hct" type="number" step="0.1" placeholder="e.g. 40"></label>
+      <label>MCV (fL) <span class="optional">optional</span><input id="mcv" type="number" step="0.1" placeholder="auto if blank"></label>
+      <label>MCH (pg) <span class="optional">optional</span><input id="mch" type="number" step="0.1" placeholder="auto if blank"></label>
+      <label>MCHC (g/dL) <span class="optional">optional</span><input id="mchc" type="number" step="0.1" placeholder="auto if blank"></label>
+      <label>WBC count (×10⁹/L)<input id="wbc" type="number" step="0.1" placeholder="e.g. 7.5"></label>
+      <label>Platelet count (×10⁹/L)<input id="plt" type="number" step="1" placeholder="e.g. 250"></label>
+    </div>
+    <div class="actions"><button id="calcBtn" class="primary">Calculate indices</button><button id="clearBtn" class="outline">Clear</button></div>
+    <div id="cbcResults" class="results" aria-live="polite"><p class="muted">Your calculated results will appear here.</p></div>
+  </section>
+
+  <section id="learn" class="page">
+    <p class="eyebrow">QUICK STUDY NOTES</p><h2>Hematology essentials</h2>
+    <div class="accordion">
+      <details open><summary>1. Complete blood count (CBC)</summary><p>CBC measures hemoglobin, red blood cells, white blood cells and platelets. Common parameters include Hb, RBC count, hematocrit/PCV, MCV, MCH, MCHC, RDW, total WBC count and platelet count.</p></details>
+      <details><summary>2. Red cell indices</summary><p><b>MCV:</b> average red-cell volume. <b>MCH:</b> average amount of hemoglobin per red cell. <b>MCHC:</b> average hemoglobin concentration in packed red cells. These indices help classify anemia and should be interpreted with the blood film and clinical context.</p></details>
+      <details><summary>3. Hematopoiesis</summary><p>Hematopoiesis is the formation and development of blood cells, mainly in bone marrow in adults. Stem cells differentiate into myeloid and lymphoid lineages, producing erythrocytes, leukocytes and platelets.</p></details>
+      <details><summary>4. Hemostasis</summary><p>Hemostasis prevents blood loss through vascular response, platelet plug formation and coagulation. PT/INR broadly evaluates the extrinsic and common pathways; aPTT broadly evaluates the intrinsic and common pathways.</p></details>
+      <details><summary>5. Quality control in hematology</summary><p>Run appropriate controls at defined intervals, review Levey–Jennings charts and apply the laboratory's accepted Westgard rules. Investigate out-of-control results before reporting patient results. Document corrective actions.</p></details>
+    </div>
+  </section>
+
+  <section id="smear" class="page">
+    <p class="eyebrow">MORPHOLOGY REVISION</p><h2>Peripheral smear guide</h2>
+    <p class="muted">A quick descriptive guide for study. Morphology must be assessed on a properly prepared, stained film by a trained professional.</p>
+    <div class="morph-grid">
+      <article class="morph"><div class="cell round"></div><b>Normocyte</b><p>Typical mature RBC: round, with central pallor of about one-third of the diameter.</p></article>
+      <article class="morph"><div class="cell small"></div><b>Microcyte</b><p>Smaller than expected RBC; may be seen in iron deficiency and thalassemia.</p></article>
+      <article class="morph"><div class="cell pale"></div><b>Hypochromic cell</b><p>Increased central pallor due to reduced hemoglobinization.</p></article>
+      <article class="morph"><div class="cell target"></div><b>Target cell</b><p>Bull's-eye appearance; can occur in thalassemia and some liver disorders.</p></article>
+      <article class="morph"><div class="cell sickle"></div><b>Sickle cell</b><p>Elongated crescent-shaped RBC; associated with sickle cell disease.</p></article>
+      <article class="morph"><div class="cell spherocyte"></div><b>Spherocyte</b><p>Dense round RBC with reduced or absent central pallor.</p></article>
+    </div>
+  </section>
+
+  <section id="quiz" class="page">
+    <p class="eyebrow">CHECK YOUR KNOWLEDGE</p><h2>Hematology quiz</h2>
+    <div id="quizBox" class="quiz-box"></div>
+    <div class="actions"><button id="nextQuiz" class="primary">Next question</button></div>
+  </section>
+</main>
+<footer><span>HemaLab</span><span>Educational prototype · Version 1.0</span></footer>
+<script src="app.js"></script>
+</body>
+</html>
